@@ -65,7 +65,20 @@ while True:
     results = detector.detect_for_video(mp_image, timestamp_ms)
 
     if results.pose_landmarks:
-        print(results.pose_landmarks[0][0])
+#Retrieves the height and width of the frame
+        height, width, _ = frame.shape
+        runner = results.pose_landmarks[0]
+
+        for connection in vision.PoseLandmarksConnections.POSE_LANDMARKS:
+            start = runner[connection.start]
+            end = runner[connection.end]
+            start_p = (int(start.x * width), int(start.y * height))
+            end_p = (int(end.x * width), int(end.y * height))
+            cv.line(frame, start_p, end_p, (0, 255, 0), 2)
+
+        for landmark in runner:
+            cx, cy = int(landmark.x * width), int(landmark.y * height)
+            cv.circle(frame, (cx, cy), 5, (255, 255, 255), cv.FILLED)
 
     cv.imshow('Webcam Feed', frame)
 #Exit keybind for the program with a "1ms" cd
