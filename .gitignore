@@ -1,2 +1,5 @@
 ﻿venv/
-*.task
+.streamlit/secrets.toml
+__pycache__/
+*.mp4
+Results/
